@@ -1,0 +1,8 @@
+.env
+.venv
+__pycache__
+.vscode
+results
+saved_model
+emotion_model
+emotion_data

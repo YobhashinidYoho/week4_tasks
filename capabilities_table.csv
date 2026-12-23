@@ -1,0 +1,46 @@
+Task,Prompt,Answer,Rating,Tokens,Time (s),Improve
+Summarisation,"Summarise this customer email in 2 lines:
+Hi team, I ordered a phone (order id 4521) on 10 December from your website.
+It was supposed to arrive by 15 December but it has still not come. I called support
+twice and nobody helped me. I am very upset. Please send my phone by this Friday or
+refund my 15999 rupees. - Priya, Chennai","Customer Priya from Chennai reports that phone order #4521, placed on 10 December, has not arrived despite the promised 15 December delivery date, and two support calls went unresolved. She is upset and requests delivery by this Friday or a full refund of ₹15,999.",5,144,4.24,"Make it even shorter, only 1 line."
+Classification,"Classify this email as Complaint, Query or Feedback. Give only the label:
+Hi team, I ordered a phone (order id 4521) on 10 December from your website.
+It was supposed to arrive by 15 December but it has still not come. I called support
+twice and nobody helped me. I am very upset. Please send my phone by this Friday or
+refund my 15999 rupees. - Priya, Chennai",Complaint,5,93,2.07,Add a confidence score or give the reason.
+Extraction,"Extract the order id, name, city and amount from this email as JSON:
+Hi team, I ordered a phone (order id 4521) on 10 December from your website.
+It was supposed to arrive by 15 December but it has still not come. I called support
+twice and nobody helped me. I am very upset. Please send my phone by this Friday or
+refund my 15999 rupees. - Priya, Chennai","{
+    {
+ ""order_id"": ""4521"", ""name"": ""Priya"", ""city"": ""Chennai"", ""amount"": 15999}",5,124,2.61,"Use the same type for ids, and add the dates too."
+Translation,"Translate this email into Tamil:
+Hi team, I ordered a phone (order id 4521) on 10 December from your website.
+It was supposed to arrive by 15 December but it has still not come. I called support
+twice and nobody helped me. I am very upset. Please send my phone by this Friday or
+refund my 15999 rupees. - Priya, Chennai","வணக்கம் குழுவினருக்கு,
+
+நான் டிசம்பர் 10ஆம் தேதி உங்கள் இணையதளத்தில் ஒரு மொபைல் போனை ஆர்டர் செய்தேன் (ஆர்டர் எண்: 4521). அந்தப் போன் டிசம்பர் 15ஆம் தேதிக்குள் வந்து சேரும் என்று தெரிவிக்கப்பட்டது. ஆனால், இதுவரை வந்து சேரவில்லை.
+
+வாடிக்கையாளர் சேவை மையத்தை இரண்டு முறை தொடர்பு கொண்டும் யாரும் எனக்கு உதவவில்லை. இதனால் நான் மிகவும் வருத்தமும் அதிருப்தியும் அடைந்துள்ளேன்.
+
+தயவுசெய்து இந்த வெள்ளிக்கிழமைக்குள் எனது மொபைல் போனை அனுப்பி வைக்கவும். இல்லையெனில், நான் செலுத்திய ₹15,999 தொகையைத் திருப்பித் தருமாறு கேட்டுக்கொள்கிறேன்.
+
+நன்றி,பிரியா, சென்னை",4,269,3.66,"Use simpler spoken Tamil, not too formal."
+Code generation,"Write a short Python function that finds the order id from an email like this:
+Hi team, I ordered a phone (order id 4521) on 10 December from your website.
+It was supposed to arrive by 15 December but it has still not come. I called support
+twice and nobody helped me. I am very upset. Please send my phone by this Friday or
+refund my 15999 rupees. - Priya, Chennai","import re
+
+def find_order_id(email):
+    match = re.search(r'order id\s*(\d+)', email, re.IGNORECASE)
+    return match.group(1) if match else None
+
+# Example
+email = ""Hi team, I ordered a phone (order id 4521) on 10 December.""
+
+print(find_order_id(email))
+# Output: 4521",4,172,4.0,Also handle 'Order No' and '#4521'; the regex only works for 'order id'.
